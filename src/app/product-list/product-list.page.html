@@ -1,0 +1,55 @@
+<ion-header>
+  <ion-toolbar class="header-gradient">
+    <ion-buttons slot="start">
+      <ion-menu-button aria-label="Open menu"></ion-menu-button>
+    </ion-buttons>
+    <ion-title>Computer Parts</ion-title>
+    <ion-buttons slot="end">
+      <ion-button aria-label="View cart">
+        <ion-icon slot="icon-only" name="cart"></ion-icon>
+        <ion-badge *ngIf="getCartCount() > 0" color="danger">{{ getCartCount() }}</ion-badge>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <ion-searchbar
+    placeholder="Search products"
+    [(ngModel)]="searchText"
+    (ionInput)="filterProducts($event)"
+    debounce="300"
+    showClearButton="focus"
+    animated
+  ></ion-searchbar>
+
+  <ion-grid>
+    <ion-row>
+      <ion-col
+        *ngFor="let product of filteredProducts"
+        size="12"
+        size-sm="6"
+        size-md="4"
+        size-lg="3"
+      >
+        <ion-card class="product-card">
+          <div class="tag" *ngIf="product.tag">{{ product.tag }}</div>
+          <img [src]="product.image" [alt]="product.name" />
+          <ion-card-header>
+            <ion-card-title>{{ product.name }}</ion-card-title>
+            <ion-card-subtitle>${{ product.price.toFixed(2) }}</ion-card-subtitle>
+          </ion-card-header>
+          <ion-card-content>
+            <ion-button
+              expand="full"
+              color="primary"
+              (click)="addToCart(product)"
+            >
+              Add to Cart
+            </ion-button>
+          </ion-card-content>
+        </ion-card>
+      </ion-col>
+    </ion-row>
+  </ion-grid>
+</ion-content>

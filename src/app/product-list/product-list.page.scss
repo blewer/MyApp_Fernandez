@@ -1,0 +1,67 @@
+ion-toolbar.header-gradient {
+  --ion-toolbar-background: linear-gradient(135deg, #4e54c8, #8f94fb);
+  color: #fff;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.3);
+}
+
+@keyframes fadeInUp {
+  0% { opacity: 0; transform: translateY(20px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+ion-card.product-card {
+  position: relative;
+  border-radius: 15px;
+  overflow: hidden;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  animation: fadeInUp 0.5s ease forwards;
+
+  &:hover {
+    transform: translateY(-5px) scale(1.03);
+    box-shadow: 0 12px 25px rgba(0, 0, 0, 0.25);
+  }
+
+  .tag {
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    background: #ff5e57;
+    color: #fff;
+    padding: 3px 10px;
+    font-size: 0.8rem;
+    font-weight: bold;
+    border-radius: 5px;
+    z-index: 2;
+    text-transform: uppercase;
+  }
+
+  img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    transition: transform 0.3s ease;
+  }
+
+  &:hover img {
+    transform: scale(1.05);
+  }
+
+  ion-card-header { padding: 10px 15px; }
+  ion-card-title { font-weight: 700; font-size: 1.2rem; }
+  ion-card-subtitle { color: #666; font-size: 0.9rem; }
+
+  ion-button {
+    margin: 10px;
+    border-radius: 10px;
+    --background: linear-gradient(135deg, #4e54c8, #8f94fb);
+    --color: #fff;
+    transition: transform 0.3s ease;
+
+    &:hover { transform: scale(1.05); }
+  }
+}
+
+ion-grid { margin-top: 20px; }
+ion-col { margin-bottom: 20px; }
+ion-content { --background: #f9f9f9; }
